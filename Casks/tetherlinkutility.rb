@@ -17,7 +17,18 @@ cask "tetherlinkutility" do
 
   app "Tether Link Utility.app"
 
+  # Removes the tunnel background service; it runs as the user, before the app is deleted.
+  uninstall_preflight_steps do
+    run "Tether Link Utility.app/Contents/MacOS/tetherlinkutility",
+        args: ["service-uninstall"], base: :appdir, must_succeed: false
+  end
+
+  uninstall launchctl: "com.alparslan.tetherlinkutility.desktop.tunnel"
+
   zap trash: [
+    "/Library/Application Support/TetherLinkUtility",
+    "/var/log/tetherlinkutility-tunnel.log",
+    "/var/run/tetherlinkutility",
     "~/Library/Application Support/TetherLinkUtility",
     "~/Library/Caches/com.alparslan.tetherlinkutility.desktop",
     "~/Library/Preferences/com.alparslan.tetherlinkutility.desktop.plist",
