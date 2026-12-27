@@ -14,12 +14,12 @@ cask "tetherlinkutility" do
     strategy :github_latest
   end
 
-  depends_on macos: ">= :ventura"
+  depends_on macos: :ventura
 
   app "Tether Link Utility.app"
 
   zap trash: [
-    "~/Library/Application Support/Tether Link Utility",
+    "~/Library/Application Support/TetherLinkUtility",
     "~/Library/Caches/com.alparslan.tetherlinkutility.desktop",
     "~/Library/Preferences/com.alparslan.tetherlinkutility.desktop.plist",
   ]
