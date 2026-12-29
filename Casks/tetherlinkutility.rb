@@ -1,6 +1,6 @@
 cask "tetherlinkutility" do
-  version "1.1.10"
-  sha256 "fd2151659d998198a32e79d83ff8b25d993c7d710fc74058c59839795c1828e4"
+  version "1.1.11"
+  sha256 "2eb5a4804f268d221ef3aa860107fb68ad64974203a6d95fbf05a11b5d40ffa4"
 
   url "https://github.com/steadyline-labs/tetherlinkutility-site/releases/download/desktop-v#{version}/TetherLinkUtility-#{version}-macos-universal.dmg"
   name "Tether Link Utility"
